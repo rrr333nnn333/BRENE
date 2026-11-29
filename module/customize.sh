@@ -47,7 +47,7 @@ ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/sus"       # For development
 ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/ksu_susfs" # For compatibility
 
 susfs_version=$(${SUSFS_BIN} show version)
-if [[ "${susfs_version}" == "v2.4.0" || "${susfs_version}" == "v2.3.0" || "${susfs_version}" == "v2.2.0" ]]; then
+if [[ "${susfs_version}" == "v2.5.0" || "${susfs_version}" == "v2.4.0" || "${susfs_version}" == "v2.3.0" || "${susfs_version}" == "v2.2.0" ]]; then
 	echo "[✅] Detected SUSFS version: ${susfs_version}"
 else
 	abort "[❌] Not supported SUSFS version ${susfs_version}!"
