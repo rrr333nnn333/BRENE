@@ -51,32 +51,6 @@ fi
 
 ${KSU_BIN} feature save
 
-# Developer Options
-if [[ "${config_developer_options}" == "1" ]]; then
-	settings put global development_settings_enabled 1
-elif [[ "${config_developer_options}" == "0" ]]; then
-	settings put global development_settings_enabled 0
-fi
-
-# USB Debugging
-if [[ "${config_usb_debugging}" == "1" ]]; then
-	settings put global adb_enabled 1
-elif [[ "${config_usb_debugging}" == "0" ]]; then
-	settings put global adb_enabled 0
-fi
-
-# Wireless Debugging
-if [[ "${config_wireless_debugging}" == "1" ]]; then
-	settings put global adb_wifi_enabled 1
-elif [[ "${config_wireless_debugging}" == "0" ]]; then
-	settings put global adb_wifi_enabled 0
-fi
-
-# Disable Child Process Restrictions
-if [[ "${config_disable_child_process_restrictions}" == "1" ]]; then
-	resetprop -n persist.sys.fflag.override.settings_enable_monitor_phantom_procs false
-fi
-
 # Max Saturation
 if [[ "${config_saturation}" == "1" ]]; then
 	service call SurfaceFlinger 1022 f 2.0
@@ -92,61 +66,10 @@ if [[ "${config_shrink_buffer_size}" == "1" ]]; then
 	logcat -G 64K
 fi
 
-# Hide OEM unlocking toggle
-if [[ "${config_hide_oem_unlocking_toggle}" == "1" ]]; then
-	if_prop_exits_resetprop_n "ro.oem_unlock_supported" "0"
-fi
-
 # Hide Vector Injection (Xposed Framework)
 if [[ "${config_hide_vector_injection}" == "1" ]]; then
 	brene_sus_map "/data/adb/modules/zygisk_vector/zygisk/arm64-v8a.so"
 	brene_sus_map "/data/adb/modules/zygisk_vector/zygisk/armeabi-v7a.so"
-fi
-
-# Spoof /system/lib64/libstagefright.so
-if [[ "${config_spoof_libstagefright}" == "1" ]]; then
-	path=/system/lib64/libstagefright.so
-	file_name=$(basename "${path}")
-	fake_file_path="${PERSISTENT_DIR}/fake_files/${file_name}"
-
-	[[ ! -f "${fake_file_path}" ]] && {
-		touch "${fake_file_path}"
-	}
-
-	brene_open_redirect "${path}" "${fake_file_path}" '3'
-fi
-
-# Hide LineageOS Strings
-if [[ "${config_hide_lineage_strings}" == "1" ]]; then
-	find /system /system_ext /vendor /product \( -iname "*sepolicy.cil" -o -iname "*file_contexts" \) | while read -r path; do
-		file_name=$(basename "${path}")
-		fake_file_path="${PERSISTENT_DIR}/fake_files/${file_name}"
-
-		[[ ! -f "${fake_file_path}" ]] && {
-			touch "${fake_file_path}"
-		}
-
-		brene_open_redirect "${path}" "${fake_file_path}" '3'
-	done
-
-	find /system /system_ext /vendor /product -iname "*.rc" | while read -r path; do
-		if grep -iq "lineage" "${path}"; then
-			file_name=$(basename "${path}")
-			fake_file_path="${PERSISTENT_DIR}/fake_files/${file_name}"
-
-			[[ ! -f "${fake_file_path}" ]] && {
-				touch "${fake_file_path}"
-			}
-
-			brene_open_redirect "${path}" "${fake_file_path}" '3'
-		fi
-	done
-
-	path=/system_ext/etc/permissions/Updater.xml
-	file_name=$(basename "${path}")
-	fake_file_path="${PERSISTENT_DIR}/fake_files/${file_name}"
-	[[ ! -f "${fake_file_path}" ]] && touch "${fake_file_path}"
-	brene_open_redirect "${path}" "${fake_file_path}" '3'
 fi
 
 # Run post-boot stage
