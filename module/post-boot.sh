@@ -323,11 +323,6 @@ if [[ "${config_pif_props}" == "1" ]]; then
 	done
 fi
 
-# Spoof Android Verified Boot Hash Property
-if [[ "${config_spoof_verified_boot_hash}" != '' ]]; then
-	resetprop_n "ro.boot.vbmeta.digest" "${config_spoof_verified_boot_hash}"
-fi
-
 # Fix /data/local/tmp Inconsistencies
 if [[ "${config_fix_data_local_tmp_inconsistencies}" == "1" ]]; then
 	target_folder="/data/local/tmp"

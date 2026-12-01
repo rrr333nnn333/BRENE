@@ -44,7 +44,6 @@ config_hide_framework_res_apk=0
 config_spoof_cmdline_or_bootconfig=0
 config_hide_all_apps_with_uid_10000_and_above=0
 
-config_spoof_verified_boot_hash=''
 config_custom_uname_kernel_release='default'
 config_custom_uname_kernel_version='default'
 CURRENT_YEAR=''
