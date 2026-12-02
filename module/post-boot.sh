@@ -13,7 +13,7 @@ CUSTOM_ROM_NAMES="lineage|infinity|evolution|crdroid|mistos|axion|pixelos|rising
 # Load config
 [[ -e "${PERSISTENT_DIR}/config.sh" ]] && source "${PERSISTENT_DIR}/config.sh"
 
-until [[ -e "/storage/emulated/0/Android" ]]; do sleep 3; done
+until [[ -e "/storage/emulated/0/Android" ]]; do sleep 1; done
 
 ## System Property Spoofing
 # Spoof System Properties
