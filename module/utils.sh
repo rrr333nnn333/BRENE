@@ -161,6 +161,24 @@ brene_sus_path_loop() {
 		echo "[sus_path_loop]: $1" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
+
+# Hide a shared-storage ("/sdcard") path on both the /storage/emulated (FUSE) view and
+# its underlying /data/media mount, for every user profile present. A sus_path on the
+# FUSE view alone is still reachable through /data/media, so both views are added.
+brene_sus_path_loop_sdcard() {
+	local rel=$1
+	[[ -n "${rel}" ]] || return 1
+	local base user
+	for base in /storage/emulated /data/media; do
+		[[ -d "${base}" ]] || continue
+		for user in "${base}"/*; do
+			case "${user##*/}" in
+				''|*[!0-9]*) continue ;;
+			esac
+			[[ -e "${user}/${rel}" ]] && brene_sus_path_loop "${user}/${rel}"
+		done
+	done
+}
 brene_sus_map() {
 	if ${SUSFS_BIN} add_sus_map "$1" && [[ "${config_brene_logs}" == "1" ]]; then
 		echo "[sus_map]: $1" >> "${PERSISTENT_DIR}/logs.txt"
