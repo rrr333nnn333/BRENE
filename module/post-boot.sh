@@ -80,6 +80,9 @@ if [[ "${config_hide_custom_recovery}" == "1" ]]; then
 	[[ -e "/system/bin/install-recovery.sh" ]] && brene_sus_path_loop "/system/bin/install-recovery.sh"
 fi
 
+# Hide VD-Backup folder (/sdcard/VDBackup and its /data/media underlying path)
+brene_sus_path_loop_sdcard "VDBackup"
+
 # Hide non-standard /sdcard paths
 if [[ "${config_paths_hiding__non_standard_sdcard}" == "1" ]]; then
 	if [[ "${config_brene_logs}" == "1" ]]; then
@@ -514,6 +517,10 @@ if [[ "${config_hide_lineage_strings}" == "1" ]]; then
 	[[ ! -f "${fake_file_path}" ]] && touch "${fake_file_path}"
 	brene_open_redirect "${path}" "${fake_file_path}" '3'
 fi
+
+# Prune MediaStore of paths now hidden on the VFS: the scanner sees ENOENT and drops
+# the stale rows, so a hidden /sdcard path is not left listed-but-ENOENT.
+content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1
 
 update_config_date
 resetprop -c --force
