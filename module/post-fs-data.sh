@@ -97,6 +97,11 @@ elif [[ "${config_enable_log}" == "0" ]]; then
 	${SUSFS_BIN} enable_log 0
 fi
 
+# Spoof Android Verified Boot Hash Property
+if [[ "${config_spoof_verified_boot_hash}" != '' ]]; then
+	resetprop_n "ro.boot.vbmeta.digest" "${config_spoof_verified_boot_hash}"
+fi
+
 ## System Property Spoofing
 # Spoof System Properties
 if [[ "${config_spoof_system_properties}" == "1" ]]; then
