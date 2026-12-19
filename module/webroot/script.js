@@ -657,6 +657,22 @@ UNIQUE_EOF
 	}
 })()
 
+// BreZygisk Unmount
+;(async () => {
+	const toggle = document.getElementById('brezygisk_unmount')
+
+	exec(`[[ -f /data/adb/brezygisk/unmount ]]`).then((result) => {
+		result.errno === 0 ? (toggle.selected = true) : (toggle.selected = false)
+	})
+
+	toggle.addEventListener('click', () => {
+		const enabled = toggle.selected
+		exec(`${enabled ? 'rm -f' : 'touch'} "/data/adb/brezygisk/unmount"`).then((result) => {
+			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
+		})
+	})
+})()
+
 // Manual Kernel Umount
 ;(async () => {
 	const mountField = document.getElementById('custom_kernel_umount_text_field')
