@@ -222,14 +222,6 @@ exec('ksud module list').then((result) => {
 		const moduleKey = row.getAttribute('data-module')
 		const statusSpan = row.querySelector('.status-text')
 
-		if (moduleKey === 'playintegrityfix') {
-			if (result.stdout.includes('Integrity-Box')) {
-				statusSpan.innerText = 'Status: Installed'
-				statusSpan.style.color = '#ff0000be'
-			}
-			continue
-		}
-
 		if (moduleIds.includes(moduleKey)) {
 			statusSpan.innerText = 'Status: Installed'
 			statusSpan.style.color = '#ff0000be'
