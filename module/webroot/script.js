@@ -60,6 +60,7 @@ const configs = [
 	{ id: 'spoof_uname' },
 	{ id: 'spoof_hosts' },
 	{ id: 'hide_addon_d' },
+	{ id: 'hide_adb_socket' },
 	{ id: 'shrink_buffer_size' },
 	{ id: 'custom_spoof_uname' },
 	{ id: 'hide_suspicious_pty' },

@@ -51,6 +51,11 @@ if [[ "${config_shrink_buffer_size}" == "1" ]]; then
 	logcat -G 64K
 fi
 
+# Hide ADB socket
+if [[ "${config_hide_adb_socket}" == "1" ]]; then
+	brene_sus_path_loop "/dev/socket/adbd"
+fi
+
 update_module_description "Waiting for post-boot stage ⏱️"
 
 # Run post-boot stage

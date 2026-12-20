@@ -439,10 +439,9 @@
 				<div class="card-group">
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide KernelSU directories</span>
-							<span class="card-row__sub">E.g., /storage/emulated/0/Android/[data | obb | media]/me.weishu.kernelsu</span>
+							<span class="card-row__title">Hide ADB socket</span>
 						</div>
-						<md-switch icons id="hide_ksu_directories"></md-switch>
+						<md-switch icons id="hide_adb_socket"></md-switch>
 						<md-ripple></md-ripple>
 					</div>
 
@@ -452,6 +451,15 @@
 							<span class="card-row__sub">TWRP, OrangeFox</span>
 						</div>
 						<md-switch icons id="hide_custom_recovery"></md-switch>
+						<md-ripple></md-ripple>
+					</div>
+
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title">Hide KernelSU directories</span>
+							<span class="card-row__sub">E.g., /storage/emulated/0/Android/[data | obb | media]/me.weishu.kernelsu</span>
+						</div>
+						<md-switch icons id="hide_ksu_directories"></md-switch>
 						<md-ripple></md-ripple>
 					</div>
 
@@ -466,7 +474,7 @@
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide all apps with uid >= 10000</span>
+							<span class="card-row__title">Hide all app uids >= 10000</span>
 							<span class="card-row__sub">Hide them using PRIORITY_UID_FILTER feature, HMA-OSS is needed for userspace side</span>
 						</div>
 						<md-switch icons id="hide_all_apps_with_uid_10000_and_above"></md-switch>
@@ -475,17 +483,17 @@
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide OEM unlocking toggle</span>
+							<span class="card-row__title">Hide Vector Injection (Xposed Framework)</span>
 						</div>
-						<md-switch icons id="hide_oem_unlocking_toggle"></md-switch>
+						<md-switch icons id="hide_vector_injection"></md-switch>
 						<md-ripple></md-ripple>
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide Vector Injection (Xposed Framework)</span>
+							<span class="card-row__title">Hide OEM unlocking toggle</span>
 						</div>
-						<md-switch icons id="hide_vector_injection"></md-switch>
+						<md-switch icons id="hide_oem_unlocking_toggle"></md-switch>
 						<md-ripple></md-ripple>
 					</div>
 				</div>
