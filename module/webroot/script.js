@@ -667,6 +667,7 @@ UNIQUE_EOF
 
 	toggle.addEventListener('click', () => {
 		const enabled = toggle.selected
+		exec(`mkdir -p "/data/adb/brezygisk"`)
 		exec(`${enabled ? 'rm -f' : 'touch'} "/data/adb/brezygisk/unmount"`).then((result) => {
 			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
 		})
