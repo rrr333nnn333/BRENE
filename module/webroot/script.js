@@ -73,6 +73,7 @@ const configs = [
 	{ id: 'hide_framework_res_apk' },
 	{ id: 'enable_avc_log_spoofing' },
 	{ id: 'spoof_cmdline_or_bootconfig' },
+	{ id: 'expose_sus_paths_to_root_allowed_apps' },
 	{ id: 'hide_all_apps_with_uid_10000_and_above' },
 	{ id: 'fix_data_local_tmp_inconsistencies' },
 	{ id: 'spoof_system_properties' },
@@ -557,11 +558,7 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 				content === '' ? (content = ' ') : (content = content.replaceAll('\n', ','))
 
 				exec(`echo "${content}" > ${PERSISTENT_DIR}/${file}`).then((result) => {
-					if (result.errno === 0) {
-						exec(`susfs set_sus_path_uid_filter "${content}"`).then((result) => {
-							toast(result.errno === 0 ? 'Saved and applied' : result.stderr)
-						})
-					}
+					toast(result.errno === 0 ? 'Reboot to apply' : result.stderr)
 				})
 			} else if (content === '') {
 				exec(`printf '' > ${PERSISTENT_DIR}/${file}`).then((result) => {

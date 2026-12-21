@@ -23,6 +23,7 @@ config_disable_child_process_restrictions=1
 config_hide_oem_unlocking_toggle=1
 config_hide_vector_injection=1
 config_hide_all_apps_with_uid_10000_and_above=1
+config_expose_sus_paths_to_root_allowed_apps=1
 
 config_pif_props=0
 config_rom_props=0
