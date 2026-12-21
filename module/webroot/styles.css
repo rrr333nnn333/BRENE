@@ -68,10 +68,6 @@ md-switch {
 	box-sizing: border-box;
 }
 
-.preload-hidden {
-	display: none;
-}
-
 a {
 	color: inherit;
 }
@@ -169,7 +165,7 @@ md-tabs {
 	font-size: 1.6em;
 	font-weight: 600;
 	color: var(--md-sys-color-primary);
-	margin: 12px 0px;
+	margin: 8px 0px;
 }
 
 .card-group {
@@ -289,7 +285,7 @@ md-tabs {
 
 .tab-panel {
 	display: none;
-	padding: 14px 14px 0;
+	padding: 4px 14px;
 	margin: 0 auto;
 	animation: panelIn 0.16s ease;
 }
