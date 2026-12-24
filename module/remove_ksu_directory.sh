@@ -13,6 +13,7 @@ remove_directory() {
 	rm -rf "${TARGET1}" "${TARGET2}" "${TARGET3}"
 }
 
+remove_directory "com.rrr333nnn333.breksu"
 remove_directory "me.weishu.kernelsu"
 remove_directory "com.rifsxd.ksunext"
 remove_directory "com.resukisu.resukisu"
