@@ -1,9 +1,5 @@
 # shellcheck disable=SC2034
 # shellcheck disable=SC2148
-config_paths_hiding__data_local_tmp=1
-config_paths_hiding__non_standard_sdcard=0
-config_paths_hiding__non_standard_sdcard_android=1
-
 config_su_compat=1
 config_spoof_uname=1
 config_selinux_hide=1
@@ -15,7 +11,6 @@ config_hide_ksu_directories=1
 # config_hide_third_party_apps=1
 config_enable_avc_log_spoofing=1
 config_hide_sus_mnts_for_non_su_procs=1
-config_fix_data_local_tmp_inconsistencies=1
 config_spoof_system_properties=1
 config_spoof_os_security_patch_level_property=1
 config_spoof_vendor_security_patch_level_property=1
@@ -45,6 +40,10 @@ config_hide_custom_rom_paths=0
 config_hide_custom_rom_paths_2=0
 config_hide_framework_res_apk=0
 config_spoof_cmdline_or_bootconfig=0
+config_paths_hiding__data_local_tmp=0
+config_paths_hiding__non_standard_sdcard=0
+config_fix_data_local_tmp_inconsistencies=0
+config_paths_hiding__non_standard_sdcard_android=0
 
 config_spoof_verified_boot_hash=''
 config_custom_uname_kernel_release='default'
