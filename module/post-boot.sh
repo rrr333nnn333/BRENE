@@ -279,13 +279,6 @@ fi
 ## Hide some zygisk modules ##
 # brene_sus_map /data/adb/modules/my_module/zygisk/arm64-v8a.so
 
-# Hide framework-res.apk
-if [[ "${config_hide_framework_res_apk}" == "1" ]]; then
-	find /system -iname "*framework-res.apk" | while read -r path; do
-		brene_sus_map "${path}"
-	done
-fi
-
 # Remove Custom ROM Properties
 if [[ "${config_rom_props}" == "1" ]]; then
 	resetprop | grep -iE "${CUSTOM_ROM_NAMES}" | awk -F'[][]' '{print $2}' | while read -r prop; do

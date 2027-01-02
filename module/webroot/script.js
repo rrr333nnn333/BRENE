@@ -66,7 +66,6 @@ const configs = [
 	// { id: 'hide_third_party_apps' },
 	{ id: 'hide_custom_rom_paths' },
 	{ id: 'hide_custom_rom_paths_2' },
-	{ id: 'hide_framework_res_apk' },
 	{ id: 'enable_avc_log_spoofing' },
 	{ id: 'spoof_cmdline_or_bootconfig' },
 	{ id: 'hide_all_apps_with_uid_10000_and_above' },
