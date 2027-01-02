@@ -524,25 +524,6 @@ if [[ "${config_hide_vector_injection}" == "1" ]]; then
 	done
 fi
 
-# Expose sus paths to root allowed apps
-if [[ "${config_expose_sus_paths_to_root_allowed_apps}" == "1" ]]; then
-	previous_line=""
-	package_names=""
-	for line in $(strings /data/adb/ksu/.allowlist); do
-		if [[ "${line}" == "u:r:ksu:s0" && "${previous_line}" != "u:r:ksu:s0" ]]; then
-			if [[ -z "${package_names}" ]]; then
-				package_names="$previous_line"
-			else
-				package_names="$package_names,$previous_line"
-			fi
-		fi
-
-		previous_line="${line}"
-	done
-
-	${SUSFS_BIN} set_sus_path_uid_filter "${package_names},$(head -n 1 ${PERSISTENT_DIR}/custom_sus_path_uid_filter.txt)"
-fi
-
 update_config_date
 resetprop -c --force
 update_module_description "Active ✅"
