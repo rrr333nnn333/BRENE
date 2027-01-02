@@ -194,7 +194,3 @@ brene_open_redirect() {
 		echo "[open_redirect]: $1 $2 $3" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
-brene_kernel_umount() {
-	${KSU_BIN} kernel notify-module-mounted
-	${KSU_BIN} kernel umount add -f 2 "$1" 2> /dev/null
-}

@@ -238,16 +238,6 @@ if [[ -e "${PERSISTENT_DIR}/custom_sus_path_loop.txt" ]]; then
 	done < "${PERSISTENT_DIR}/custom_sus_path_loop.txt"
 fi
 
-# Load custom_kernel_umount.txt
-if [[ -e "${PERSISTENT_DIR}/custom_kernel_umount.txt" ]]; then
-	while IFS= read -r i; do
-		# Skip empty lines or comments
-		[[ -z "${i// /}" || "${i// /}" == "#"* ]] && continue
-
-		brene_kernel_umount "${i}"
-	done < "${PERSISTENT_DIR}/custom_kernel_umount.txt"
-fi
-
 # Load custom_open_redirect.txt
 if [[ -e "${PERSISTENT_DIR}/custom_open_redirect.txt" ]]; then
 	while read -r path new_path uid_scheme; do
@@ -288,17 +278,6 @@ fi
 ##         busybox nsenter -t <pid_of_mnt_ns_the_target_dev_number_belongs_to> -m ksu_susfs add_sus_map <target_path>
 ## Hide some zygisk modules ##
 # brene_sus_map /data/adb/modules/my_module/zygisk/arm64-v8a.so
-
-#### Adding sus mounts to umount list via built-in KernelSU kernel umount (not via add_try_umount from old susfs) ####
-# cat <<EOF >/dev/null
-# ## Don't forget to notify KernelSU that all ksu modules all mounted and ready ##
-# /data/adb/ksu/bin/ksud kernel notify-module-mounted
-
-# ## This is just an example to add the sus mounts to kernel umount ##
-# if [ ! -f "/data/adb/susfs_no_auto_add_kernel_umount" ]; then
-# 	cat /proc/1/mountinfo | grep -E "^2[0-9]{9,} .*$|KSU" | awk '{print $5}' | while read -r LINE; do /data/adb/ksu/bin/ksud kernel umount add --flags 2 "${LINE}" 2>/dev/null; done
-# fi
-# EOF
 
 # Hide framework-res.apk
 if [[ "${config_hide_framework_res_apk}" == "1" ]]; then
